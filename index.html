@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Evram Nagy — Art Director &amp; Senior Designer</title>
+<meta name="description" content="Evram Nagy — Art Director and Senior Graphic Designer with 9+ years across branding, UI/UX, motion and 3D. Cairo, Egypt." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#060A12;
+  --bg-2:#0A1322;
+  --surface:#0C1727;
+  --surface-2:#10203A;
+  --line:rgba(120,160,210,.14);
+  --line-strong:rgba(130,170,220,.28);
+  --ink:#EAF2FD;
+  --ink-soft:#B7C6DC;
+  --muted:#7388A6;
+  --blue:#1E73E8;
+  --blue-deep:#0E3F86;
+  --cyan:#37E2FF;
+  --cyan-soft:#9BEEFF;
+  --glow:rgba(55,226,255,.55);
+  --card:#0B1626;
+  --radius:18px;
+  --maxw:1180px;
+}
+[data-theme="light"]{
+  --bg:#EEF3FA;
+  --bg-2:#E4ECF6;
+  --surface:#FFFFFF;
+  --surface-2:#F2F7FD;
+  --line:rgba(20,60,110,.12);
+  --line-strong:rgba(20,60,110,.22);
+  --ink:#08101E;
+  --ink-soft:#2C3E55;
+  --muted:#5C7290;
+  --blue:#1457C7;
+  --blue-deep:#0B3C8A;
+  --cyan:#0AA6CC;
+  --cyan-soft:#0E7E9B;
+  --glow:rgba(20,120,180,.30);
+  --card:#FFFFFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--ink);
+  font-family:'Poppins',system-ui,sans-serif;
+  font-weight:400;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  transition:background .5s ease,color .5s ease;
+}
+h1,h2,h3,h4,.syne{font-family:'Syne',sans-serif;letter-spacing:-.01em}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11px;font-weight:600;letter-spacing:.28em;text-transform:uppercase;color:var(--cyan);display:inline-flex;align-items:center;gap:12px}
+.eyebrow::before{content:"";width:26px;height:1px;background:var(--cyan);opacity:.7}
+
+/* ---------- Loader ---------- */
+#loader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;transition:opacity .7s ease,visibility .7s ease}
+#loader.done{opacity:0;visibility:hidden}
+.mono{font-family:'Syne';font-weight:800;font-size:34px;letter-spacing:.04em;color:var(--ink);position:relative}
+.mono span{color:var(--cyan)}
+.load-bar{width:180px;height:2px;background:var(--line-strong);position:relative;overflow:hidden;border-radius:2px}
+.load-bar i{position:absolute;inset:0;width:40%;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:sweep 1.1s ease-in-out infinite}
+@keyframes sweep{0%{left:-40%}100%{left:100%}}
+
+/* ---------- Nav ---------- */
+header{position:fixed;top:0;left:0;right:0;z-index:90;transition:background .4s ease,border-color .4s ease,backdrop-filter .4s}
+header.scrolled{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:72px;max-width:var(--maxw);margin:0 auto;padding:0 28px}
+.brand{font-family:'Syne';font-weight:800;font-size:20px;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.brand b{color:var(--cyan)}
+.brand small{font-family:'Poppins';font-weight:500;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:30px}
+.nav-links a{font-size:13.5px;font-weight:500;color:var(--ink-soft);position:relative;transition:color .25s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-6px;width:0;height:1.5px;background:var(--cyan);transition:width .3s}
+.nav-links a:hover{color:var(--ink)}.nav-links a:hover::after{width:100%}
+.nav-actions{display:flex;align-items:center;gap:14px}
+.toggle{width:38px;height:38px;border:1px solid var(--line-strong);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.toggle:hover{border-color:var(--cyan);color:var(--cyan)}
+.btn{font-family:'Poppins';font-weight:600;font-size:13.5px;padding:11px 20px;border-radius:40px;cursor:pointer;border:1px solid transparent;transition:.28s;display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.btn-primary{background:var(--cyan);color:#04121b}
+.btn-primary:hover{box-shadow:0 0 0 4px var(--glow);transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line-strong);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--cyan);color:var(--cyan)}
+.burger{display:none;background:none;border:none;color:var(--ink);cursor:pointer}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:120px 0 80px;overflow:hidden}
+#field{position:absolute;inset:0;z-index:0}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(900px 600px at 78% 18%,rgba(30,115,232,.16),transparent 60%),radial-gradient(700px 500px at 8% 90%,rgba(55,226,255,.08),transparent 55%);pointer-events:none}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.hero-grid{display:grid;grid-template-columns:1.45fr .9fr;gap:48px;align-items:center}
+.h-tag{margin-bottom:26px}
+.hero h1{font-size:clamp(48px,8.2vw,108px);line-height:.92;font-weight:800;letter-spacing:-.025em}
+.hero h1 .ln2{display:block;color:transparent;-webkit-text-stroke:1.4px var(--ink-soft);position:relative}
+.hero h1 .ln2 em{font-style:normal;-webkit-text-stroke:0;color:var(--cyan)}
+.hero .role{margin-top:24px;font-size:clamp(15px,1.8vw,19px);color:var(--ink-soft);max-width:30em;line-height:1.6}
+.hero .role b{color:var(--ink);font-weight:600}
+.hero-cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+.hero-aside{border-left:1px solid var(--line);padding-left:28px;display:flex;flex-direction:column;gap:26px}
+.stat .n{font-family:'Syne';font-weight:700;font-size:40px;line-height:1;background:linear-gradient(120deg,var(--ink),var(--cyan));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.stat .l{font-size:12px;color:var(--muted);letter-spacing:.04em;margin-top:6px}
+.scroll-hint{position:absolute;bottom:28px;left:50%;transform:translateX(-50%);z-index:2;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+.scroll-hint i{width:1px;height:34px;background:linear-gradient(var(--cyan),transparent);animation:drop 1.8s ease-in-out infinite}
+@keyframes drop{0%,100%{opacity:.2;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- Marquee ---------- */
+.marquee{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg-2);overflow:hidden;padding:16px 0}
+.mq-track{display:flex;gap:46px;white-space:nowrap;width:max-content;animation:slide 32s linear infinite}
+.mq-track span{font-family:'Syne';font-weight:600;font-size:15px;letter-spacing:.05em;color:var(--ink-soft);display:flex;align-items:center;gap:46px;text-transform:uppercase}
+.mq-track span::after{content:"◆";color:var(--cyan);font-size:9px}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* ---------- Section frame ---------- */
+section{position:relative}
+.sec{padding:104px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:54px;flex-wrap:wrap}
+.sec-head h2{font-size:clamp(30px,4.6vw,52px);font-weight:700;line-height:1.02;max-width:14ch}
+.sec-head p{color:var(--ink-soft);max-width:34ch;font-size:14.5px}
+.idx{font-family:'Syne';font-weight:600;font-size:13px;color:var(--cyan);letter-spacing:.1em}
+
+/* ---------- Work grid ---------- */
+.work-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}
+.card{position:relative;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--card);transition:transform .4s cubic-bezier(.2,.7,.2,1),border-color .4s,box-shadow .4s;opacity:0;transform:translateY(26px)}
+.card.in{opacity:1;transform:none}
+.card:hover{transform:translateY(-6px);border-color:var(--line-strong);box-shadow:0 26px 60px -30px rgba(0,0,0,.7)}
+.card.feat{grid-column:1/-1}
+.cover{position:relative;aspect-ratio:16/10;overflow:hidden;background:linear-gradient(135deg,var(--blue-deep),var(--surface) 60%,var(--bg-2))}
+.card.feat .cover{aspect-ratio:21/9}
+.cover img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1),opacity .4s}
+.card:hover .cover img{transform:scale(1.05)}
+.cover .fallback{position:absolute;inset:0;display:flex;align-items:flex-end;padding:22px;font-family:'Syne';font-weight:700;font-size:26px;color:var(--cyan-soft);background:radial-gradient(400px 200px at 70% 20%,rgba(55,226,255,.16),transparent),linear-gradient(135deg,var(--blue-deep),var(--bg-2))}
+.cover .scrim{position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(4,9,18,.78));opacity:.0;transition:opacity .4s}
+.card:hover .cover .scrim{opacity:1}
+.cover .go{position:absolute;top:16px;right:16px;width:42px;height:42px;border-radius:50%;background:var(--cyan);color:#04121b;display:grid;place-items:center;transform:translateY(-8px) scale(.8);opacity:0;transition:.4s;font-size:18px}
+.card:hover .cover .go{transform:none;opacity:1}
+.card-body{padding:20px 22px 24px;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.card-body h3{font-size:20px;font-weight:700}
+.card.feat .card-body h3{font-size:26px}
+.tag{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line-strong);padding:6px 12px;border-radius:30px;white-space:nowrap}
+.feat-meta{position:absolute;z-index:2;bottom:0;left:0;padding:30px 32px;max-width:60%}
+.feat-meta .eyebrow{margin-bottom:10px}
+.feat-meta h3{font-family:'Syne';font-size:clamp(28px,4vw,44px);font-weight:800;color:#fff;line-height:1}
+.feat-meta p{color:#dbe8f7;font-size:14px;margin-top:12px;max-width:40ch}
+.feat .cover .scrim{opacity:1;background:linear-gradient(90deg,rgba(4,9,18,.82),rgba(4,9,18,.25) 70%,transparent)}
+
+/* ---------- Brands ---------- */
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.brand-card{border:1px solid var(--line);border-radius:var(--radius);padding:28px;background:var(--card);transition:.35s;display:flex;flex-direction:column;gap:14px;min-height:210px;position:relative;overflow:hidden}
+.brand-card::before{content:"";position:absolute;top:-40%;right:-30%;width:60%;height:120%;background:radial-gradient(circle,var(--glow),transparent 70%);opacity:0;transition:.45s}
+.brand-card:hover{transform:translateY(-5px);border-color:var(--line-strong)}
+.brand-card:hover::before{opacity:.5}
+.brand-card .sector{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);font-weight:600}
+.brand-card h3{font-family:'Syne';font-size:24px;font-weight:700;position:relative}
+.brand-card p{font-size:13.5px;color:var(--ink-soft);flex:1}
+.brand-card .handle{font-size:12.5px;color:var(--muted);display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.brand-card:hover .handle{color:var(--cyan)}
+
+/* ---------- Capabilities ---------- */
+.cap-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.cap{padding:34px 26px;border-right:1px solid var(--line);transition:.35s;position:relative}
+.cap:last-child{border-right:none}
+.cap:hover{background:var(--surface)}
+.cap .num{font-family:'Syne';font-size:13px;color:var(--cyan);font-weight:600}
+.cap h3{font-size:19px;font-weight:700;margin:16px 0 10px}
+.cap p{font-size:13px;color:var(--ink-soft)}
+.cap .tools{margin-top:16px;font-size:11.5px;color:var(--muted);letter-spacing:.02em}
+
+/* ---------- Timeline ---------- */
+.tl{position:relative;margin-top:10px}
+.tl-row{display:grid;grid-template-columns:170px 1fr;gap:30px;padding:26px 0;border-top:1px solid var(--line);transition:.3s}
+.tl-row:last-child{border-bottom:1px solid var(--line)}
+.tl-row:hover{padding-left:10px}
+.tl-row:hover .tl-role{color:var(--cyan)}
+.tl-when{font-family:'Syne';font-weight:600;font-size:14px;color:var(--ink-soft)}
+.tl-where{font-size:12px;color:var(--muted);margin-top:4px}
+.tl-role{font-size:19px;font-weight:600;transition:color .3s}
+.tl-type{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--cyan);font-weight:600;margin-left:10px}
+.tl-desc{font-size:13.5px;color:var(--ink-soft);margin-top:8px;max-width:62ch}
+
+/* ---------- Skills ---------- */
+.skill-wrap{display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.skill-group{margin-bottom:26px}
+.skill-group h4{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px;font-weight:600}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chip{font-size:13px;font-weight:500;padding:8px 15px;border-radius:30px;border:1px solid var(--line-strong);color:var(--ink-soft);transition:.25s}
+.chip:hover{border-color:var(--cyan);color:var(--ink);transform:translateY(-2px)}
+.lang-row{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.lang-row b{font-family:'Syne';font-weight:600;font-size:16px}
+.lang-row span{font-size:12px;color:var(--muted);letter-spacing:.05em}
+.dots{display:flex;gap:5px}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line-strong)}
+.dots i.on{background:var(--cyan)}
+
+/* ---------- Edu / certs ---------- */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.cert{display:flex;justify-content:space-between;gap:14px;padding:15px 0;border-bottom:1px solid var(--line)}
+.cert b{font-weight:600;font-size:14.5px}
+.cert .org{font-size:12.5px;color:var(--muted)}
+.cert .yr{font-family:'Syne';font-weight:600;color:var(--cyan);font-size:14px}
+
+/* ---------- Contact ---------- */
+.contact{padding:110px 0 60px;text-align:center;position:relative}
+.contact::before{content:"";position:absolute;inset:0;background:radial-gradient(700px 360px at 50% 0%,rgba(30,115,232,.16),transparent 60%);pointer-events:none}
+.contact .wrap{position:relative}
+.contact h2{font-size:clamp(38px,7vw,86px);font-weight:800;line-height:.98}
+.contact h2 em{font-style:normal;color:var(--cyan)}
+.contact .lead{color:var(--ink-soft);max-width:46ch;margin:24px auto 0;font-size:15.5px}
+.cmail{display:inline-block;margin-top:34px;font-family:'Syne';font-weight:700;font-size:clamp(20px,3vw,30px);color:var(--ink);border-bottom:2px solid var(--cyan);padding-bottom:6px;transition:.3s}
+.cmail:hover{color:var(--cyan)}
+.contact-row{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.socials{margin-top:46px;display:flex;gap:26px;justify-content:center;flex-wrap:wrap}
+.socials a{font-size:13px;color:var(--muted);letter-spacing:.04em;transition:.25s}
+.socials a:hover{color:var(--cyan)}
+
+footer{border-top:1px solid var(--line);padding:34px 0;margin-top:40px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.foot b{font-family:'Syne';color:var(--ink);font-weight:700}
+
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:1fr;gap:40px}
+  .hero-aside{flex-direction:row;flex-wrap:wrap;border-left:none;border-top:1px solid var(--line);padding-left:0;padding-top:26px;gap:34px}
+  .work-grid,.brand-grid,.skill-wrap,.two{grid-template-columns:1fr}
+  .cap-grid{grid-template-columns:1fr 1fr}
+  .cap:nth-child(2n){border-right:none}
+  .cap{border-bottom:1px solid var(--line)}
+  .nav-links{display:none}
+  .nav-links.open{display:flex;position:absolute;top:72px;left:0;right:0;flex-direction:column;background:var(--bg-2);padding:24px 28px;gap:18px;border-bottom:1px solid var(--line)}
+  .burger{display:grid;place-items:center}
+  .feat-meta{max-width:80%}
+  .tl-row{grid-template-columns:1fr;gap:8px}
+}
+@media(max-width:560px){
+  .cap-grid{grid-template-columns:1fr}
+  .cap{border-right:none}
+  .feat-meta{position:static;max-width:100%;padding:22px}
+  .feat .cover .scrim{display:none}
+  .hero .btn{flex:1;justify-content:center}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.card{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="mono">EVRAM<span>.</span>N</div>
+  <div class="load-bar"><i></i></div>
+</div>
+
+<header id="hdr">
+  <nav class="nav">
+    <a href="#top" class="brand">Evram<b>.</b>N <small>Art Director</small></a>
+    <div class="nav-links" id="navlinks">
+      <a href="#work">Work</a>
+      <a href="#brands">Brands</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="nav-actions">
+      <button class="toggle" id="themeBtn" aria-label="Toggle theme">◐</button>
+      <a href="#contact" class="btn btn-primary">Let's talk</a>
+      <button class="burger" id="burger" aria-label="Menu">☰</button>
+    </div>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="field"></canvas>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <span class="eyebrow h-tag">Cairo · Branding · UI/UX · Motion · 3D</span>
+        <h1>EVRAM<span class="ln2">NAGY<em>.</em></span></h1>
+        <p class="role">Art Director &amp; Senior Graphic Designer with <b>9+ years</b> turning business goals into brands people remember — across agencies, startups and global markets in <b>Egypt, KSA, the UAE, Canada &amp; the US</b>.</p>
+        <div class="hero-cta">
+          <a href="https://www.behance.net/evramnagy" target="_blank" rel="noopener" class="btn btn-primary">View work on Behance →</a>
+          <a href="#contact" class="btn btn-ghost">Start a project</a>
+        </div>
+      </div>
+      <aside class="hero-aside">
+        <div class="stat"><div class="n">9+</div><div class="l">Years of experience</div></div>
+        <div class="stat"><div class="n">100+</div><div class="l">Designers &amp; students mentored</div></div>
+        <div class="stat"><div class="n">3.4K</div><div class="l">Behance project views</div></div>
+        <div class="stat"><div class="n">4</div><div class="l">Disciplines, one direction</div></div>
+      </aside>
+    </div>
+  </div>
+  <div class="scroll-hint">Scroll<i></i></div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee" aria-hidden="true">
+  <div class="mq-track">
+    <span>Brand Identity</span><span>Art Direction</span><span>UI / UX Design</span><span>Motion Graphics</span><span>3D &amp; Cinema 4D</span><span>Campaign Development</span><span>Web Design</span>
+    <span>Brand Identity</span><span>Art Direction</span><span>UI / UX Design</span><span>Motion Graphics</span><span>3D &amp; Cinema 4D</span><span>Campaign Development</span><span>Web Design</span>
+  </div>
+</div>
+
+<!-- WORK -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="idx">01 — Selected work</span>
+        <h2>Projects that move brands forward.</h2>
+      </div>
+      <p>A selection of identity, product and campaign work. Full case studies live on Behance.</p>
+    </div>
+    <div class="work-grid" id="workGrid"></div>
+    <div style="text-align:center;margin-top:42px" class="reveal">
+      <a href="https://www.behance.net/evramnagy" target="_blank" rel="noopener" class="btn btn-ghost">See all projects on Behance →</a>
+    </div>
+  </div>
+</section>
+
+<!-- BRANDS -->
+<section class="sec" id="brands" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="idx">02 — Brand &amp; social</span>
+        <h2>Brands I design &amp; direct daily.</h2>
+      </div>
+      <p>End-to-end social design systems and content direction for live brand accounts.</p>
+    </div>
+    <div class="brand-grid" id="brandGrid"></div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="sec" id="capabilities">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="idx">03 — Capabilities</span>
+        <h2>One creative lead, four disciplines.</h2>
+      </div>
+      <p>Strategy to execution — I keep the brand consistent across every surface.</p>
+    </div>
+    <div class="cap-grid reveal">
+      <div class="cap"><div class="num">01</div><h3>Brand Identity</h3><p>Logos, visual systems, guidelines and campaign concepts built to scale across markets.</p><div class="tools">Photoshop · Illustrator · InDesign</div></div>
+      <div class="cap"><div class="num">02</div><h3>UI / UX Design</h3><p>Web &amp; product interfaces, wireframes and interactive prototypes that ship with developers.</p><div class="tools">Figma · Adobe XD · HTML/CSS/JS</div></div>
+      <div class="cap"><div class="num">03</div><h3>Motion Graphics</h3><p>Brand-aligned motion for advertising, social and TV that turns static identity into story.</p><div class="tools">After Effects · Premiere Pro</div></div>
+      <div class="cap"><div class="num">04</div><h3>3D Design</h3><p>Modeling, sculpting and product visuals that add depth and a premium edge to campaigns.</p><div class="tools">Cinema 4D · ZBrush</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / TIMELINE -->
+<section class="sec" id="about" style="background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="idx">04 — Experience</span>
+        <h2>A track record across agencies &amp; global teams.</h2>
+      </div>
+      <p>Leading creative direction, mentoring designers, and translating strategy into work that performs.</p>
+    </div>
+    <div class="tl reveal" id="timeline"></div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section class="sec" id="skills">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div>
+        <span class="idx">05 — Toolkit</span>
+        <h2>Tools, skills &amp; languages.</h2>
+      </div>
+      <p>A deep, current toolkit spanning design, motion, 3D and front-end.</p>
+    </div>
+    <div class="skill-wrap reveal">
+      <div>
+        <div class="skill-group"><h4>Design</h4><div class="chips"><span class="chip">Photoshop</span><span class="chip">Illustrator</span><span class="chip">InDesign</span><span class="chip">Branding</span><span class="chip">Campaigns</span></div></div>
+        <div class="skill-group"><h4>Motion &amp; 3D</h4><div class="chips"><span class="chip">After Effects</span><span class="chip">Premiere Pro</span><span class="chip">Cinema 4D</span><span class="chip">ZBrush</span><span class="chip">3D Modeling</span></div></div>
+        <div class="skill-group"><h4>UI / UX</h4><div class="chips"><span class="chip">Figma</span><span class="chip">Adobe XD</span><span class="chip">Prototyping</span><span class="chip">Wireframing</span></div></div>
+        <div class="skill-group"><h4>Web</h4><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">WordPress</span></div></div>
+      </div>
+      <div>
+        <div class="skill-group"><h4>Languages</h4>
+          <div class="lang-row"><b>Arabic</b><span>Native</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div></div>
+          <div class="lang-row"><b>English</b><span>Professional</span><div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div></div>
+          <div class="lang-row"><b>German</b><span>Basic</span><div class="dots"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div></div>
+        </div>
+        <div class="skill-group" style="margin-top:34px"><h4>Education</h4>
+          <div class="cert"><div><b>B.Eng — Mechatronics</b><div class="org">Higher Technological Institute, Egypt</div></div><div class="yr">'12–'17</div></div>
+        </div>
+        <div class="skill-group" style="margin-top:28px"><h4>Certifications</h4>
+          <div class="cert"><div><b>Graphic Design Diploma</b><div class="org">Envision Academy</div></div><div class="yr">2014</div></div>
+          <div class="cert"><div><b>Motion Design Diploma</b><div class="org">Envision Academy</div></div><div class="yr">2016</div></div>
+          <div class="cert"><div><b>3D Design Diploma (Cinema 4D)</b><div class="org">Fusion Academy</div></div><div class="yr">2018</div></div>
+          <div class="cert"><div><b>Web Design Diploma</b><div class="org">AMIT Learning</div></div><div class="yr">2022</div></div>
+          <div class="cert"><div><b>WordPress Diploma</b><div class="org">eYouth</div></div><div class="yr">2023</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <span class="eyebrow" style="justify-content:center">06 — Let's build</span>
+    <h2 style="margin-top:18px">Have a brand worth<br><em>remembering?</em></h2>
+    <p class="lead">Available for freelance &amp; full-time. Branding, digital products, motion and campaigns — let's make something premium.</p>
+    <a href="mailto:evramnagy@gmail.com" class="cmail">evramnagy@gmail.com</a>
+    <div class="contact-row">
+      <a href="tel:+201227856731" class="btn btn-ghost">+20 122 785 6731</a>
+      <a href="https://www.behance.net/evramnagy" target="_blank" rel="noopener" class="btn btn-primary">Behance Portfolio →</a>
+    </div>
+    <div class="socials">
+      <a href="https://www.behance.net/evramnagy" target="_blank" rel="noopener">Behance</a>
+      <a href="https://www.linkedin.com/in/evramnagy" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://instagram.com/evramnagy" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.evramnagy.com" target="_blank" rel="noopener">evramnagy.com</a>
+      <span>Heliopolis, Cairo · Egypt</span>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© <span id="yr"></span> <b>Evram Nagy</b> — Art Director &amp; Senior Designer</div>
+    <div>Designed &amp; built in Cairo · <b>DesignWithEvram</b></div>
+  </div>
+</footer>
+
+<script>
+/* ---- data ---- */
+const CDN='https://mir-s3-cdn-cf.behance.net/projects/404/';
+const projects=[
+  {feat:true,t:'Curenta — New Direction',cat:'Brand Identity',img:CDN+'6ef511217201353.Y3JvcCwzODM1LDMwMDAsNjkzLDA.jpg',url:'https://www.behance.net/gallery/217201353/Curenta-New-Direction',d:'A complete rebrand and visual direction — the studio\u2019s most-appreciated case.'},
+  {t:'CityLogix — Website',cat:'Web · UI/UX',img:CDN+'4acdd2216562517.Y3JvcCw0NzA3LDM2ODEsMCwxMQ.jpg',url:'https://www.behance.net/gallery/216562517/CityLogix-website'},
+  {t:'Mazeed — Home Page',cat:'Product UI',img:CDN+'5e6945195546339.Y3JvcCw0NzA3LDM2ODEsMCwxMQ.jpg',url:'https://www.behance.net/gallery/195546339/Mazeed-Home-Page'},
+  {t:'Namat — Brand Design',cat:'Brand Identity',img:CDN+'ce2999216562661.Y3JvcCw4NjQsNjc2LDI5LDA.png',url:'https://www.behance.net/gallery/216562661/Namat-Brand-Design'},
+  {t:'Mazeed — Vol 1',cat:'Brand Campaign',img:CDN+'53032c216562271.Y3JvcCwyODEyLDIyMDAsMCww.jpg',url:'https://www.behance.net/gallery/216562271/mazeed-Vol-1'},
+  {t:'MacQueen',cat:'Brand Identity',img:CDN+'309795216562147.Y3JvcCwyODEyLDIyMDAsMCww.jpg',url:'https://www.behance.net/gallery/216562147/MacQueen'},
+  {t:'Mcledger — Portal',cat:'Product UI',img:CDN+'4cf83a195547191.Y3JvcCw0NzA3LDM2ODEsMCwxMQ.jpg',url:'https://www.behance.net/gallery/195547191/Mcledger-Portal'},
+  {t:'Chtaura — Vol 3',cat:'Packaging',img:CDN+'2c20f7216562017.Y3JvcCwyODEyLDIyMDAsMCww.jpg',url:'https://www.behance.net/gallery/216562017/Chtaura-Vol-3'},
+  {t:'Soly',cat:'Brand Identity',img:CDN+'be4b23193452303.Y3JvcCwyODEyLDIyMDAsMCww.jpg',url:'https://www.behance.net/gallery/193452303/Soly'},
+  {t:'Sasmar — Egypt',cat:'Brand Identity',img:CDN+'bf6112193452145.Y3JvcCwyODEyLDIyMDAsMCww.jpg',url:'https://www.behance.net/gallery/193452145/Sasmar-(-Egypt-)'}
+];
+const brands=[
+  {n:'Alamaken Developments',s:'Real Estate',h:'@alamaken.developments',u:'https://www.instagram.com/alamaken.developments',d:'Full social design system &amp; content direction for a property developer.'},
+  {n:'Karnak Real Estate',s:'Real Estate',h:'@karnakrealestatedevelopments',u:'https://www.instagram.com/karnakrealestatedevelopments',d:'Premium launch &amp; project visuals across the brand\u2019s social presence.'},
+  {n:'Crown Natural Care',s:'Personal Care',h:'@crown.natural.care',u:'https://www.instagram.com/crown.natural.care',d:'Product-led content design with a clean, natural visual language.'},
+  {n:'Allcare.ai',s:'AI Healthcare',h:'@allcare.ai',u:'https://www.instagram.com/allcare.ai',d:'Tech-forward brand visuals for an AI-driven healthcare platform.'},
+  {n:'HoReCa Smart',s:'Hospitality SaaS',h:'@horecasmart.app',u:'https://www.instagram.com/horecasmart.app',d:'App &amp; social design for a hotel, restaurant &amp; caf\u00e9 management platform.'},
+  {n:'Freelance Studio',s:'Global Clients',h:'DesignWithEvram',u:'https://www.behance.net/evramnagy',d:'End-to-end design for tech, e-commerce &amp; media brands since 2015.'}
+];
+const timeline=[
+  {w:'2025 — Present',o:'InVitro Capital · USA',r:'Art Director',ty:'Full-time',d:'Lead creative direction and brand consistency across marketing and product; manage and mentor the design team.'},
+  {w:'2024 — Present',o:'Zeidex · KSA',r:'Art Director',ty:'Consultant',d:'Direct digital platform interfaces and brand visuals, aligning design with UX and business objectives.'},
+  {w:'2023 — 2025',o:'City Logix · Canada',r:'Senior Graphic &amp; UI Designer',ty:'Project',d:'Designed and optimized interfaces for software and websites; delivered prototypes with developers.'},
+  {w:'2020 — 2024',o:'Mazeed · UAE',r:'Senior Graphic Designer',ty:'Full-time',d:'Built digital campaigns and branding that lifted engagement and brand visibility.'},
+  {w:'2021 — 2024',o:'Don Bosco Institute · Cairo',r:'Graphic Design Instructor',ty:'Teaching',d:'Delivered a full design curriculum to 100+ students and mentored their portfolios.'},
+  {w:'2021 — 2022',o:'Blue Media',r:'Graphic Design Team Leader',ty:'Lead',d:'Supervised and trained a design team; produced infographics and illustrations for key campaigns.'},
+  {w:'2016 — 2018',o:'Bates Equity',r:'Graphic / Motion Designer',ty:'Full-time',d:'Produced brand-aligned digital and motion graphics for advertising, TV and social.'},
+  {w:'2015 — Present',o:'Global Clients',r:'Freelance Designer',ty:'Independent',d:'End-to-end branding, web, 2D/3D and motion for tech, e-commerce and media clients.'}
+];
+
+/* ---- render ---- */
+const wg=document.getElementById('workGrid');
+projects.forEach(p=>{
+  const a=document.createElement('a');
+  a.href=p.url;a.target='_blank';a.rel='noopener';
+  a.className='card'+(p.feat?' feat':'');
+  a.innerHTML=`
+    <div class="cover">
+      <div class="fallback">${p.t}</div>
+      <img loading="lazy" referrerpolicy="no-referrer" src="${p.img}" alt="${p.t}" onload="this.style.opacity=1" style="opacity:0" onerror="this.style.display='none'">
+      <div class="scrim"></div>
+      <div class="go">↗</div>
+      ${p.feat?`<div class="feat-meta"><span class="eyebrow">${p.cat}</span><h3>${p.t}</h3><p>${p.d}</p></div>`:''}
+    </div>
+    ${p.feat?'':`<div class="card-body"><h3>${p.t}</h3><span class="tag">${p.cat}</span></div>`}`;
+  wg.appendChild(a);
+});
+const bg=document.getElementById('brandGrid');
+brands.forEach(b=>{
+  const a=document.createElement('a');
+  a.href=b.u;a.target='_blank';a.rel='noopener';a.className='brand-card';
+  a.innerHTML=`<span class="sector">${b.s}</span><h3>${b.n}</h3><p>${b.d}</p><span class="handle">↗ ${b.h}</span>`;
+  bg.appendChild(a);
+});
+const tl=document.getElementById('timeline');
+timeline.forEach(t=>{
+  const r=document.createElement('div');r.className='tl-row';
+  r.innerHTML=`<div><div class="tl-when">${t.w}</div><div class="tl-where">${t.o}</div></div>
+  <div><span class="tl-role">${t.r}</span><span class="tl-type">${t.ty}</span><div class="tl-desc">${t.d}</div></div>`;
+  tl.appendChild(r);
+});
+
+/* ---- loader ---- */
+window.addEventListener('load',()=>setTimeout(()=>document.getElementById('loader').classList.add('done'),700));
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+/* ---- nav ---- */
+const hdr=document.getElementById('hdr');
+addEventListener('scroll',()=>hdr.classList.toggle('scrolled',scrollY>40));
+document.getElementById('burger').onclick=()=>document.getElementById('navlinks').classList.toggle('open');
+document.querySelectorAll('#navlinks a').forEach(a=>a.onclick=()=>document.getElementById('navlinks').classList.remove('open'));
+
+/* ---- theme ---- */
+document.getElementById('themeBtn').onclick=function(){
+  const h=document.documentElement;
+  h.setAttribute('data-theme',h.getAttribute('data-theme')==='dark'?'light':'dark');
+};
+
+/* ---- reveal ---- */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal,.card').forEach(el=>io.observe(el));
+
+/* ---- hero constellation ---- */
+(function(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const c=document.getElementById('field'),x=c.getContext('2d');
+  let w,h,pts,mouse={x:-999,y:-999},raf;
+  function size(){w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;init()}
+  function init(){const n=Math.min(70,Math.floor(w*h/26000));pts=[];for(let i=0;i<n;i++)pts.push({x:Math.random()*w,y:Math.random()*h,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25})}
+  function tick(){
+    x.clearRect(0,0,w,h);
+    const cy=getComputedStyle(document.documentElement).getPropertyValue('--cyan').trim();
+    for(let i=0;i<pts.length;i++){const p=pts[i];
+      p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>w)p.vx*=-1;if(p.y<0||p.y>h)p.vy*=-1;
+      const dx=p.x-mouse.x*devicePixelRatio,dy=p.y-mouse.y*devicePixelRatio,md=Math.hypot(dx,dy);
+      if(md<140*devicePixelRatio){p.x+=dx/md*.6;p.y+=dy/md*.6}
+      x.beginPath();x.arc(p.x,p.y,1.4*devicePixelRatio,0,7);x.fillStyle=cy;x.globalAlpha=.65;x.fill();
+      for(let j=i+1;j<pts.length;j++){const q=pts[j],d=Math.hypot(p.x-q.x,p.y-q.y);
+        if(d<120*devicePixelRatio){x.globalAlpha=(1-d/(120*devicePixelRatio))*.22;x.strokeStyle=cy;x.lineWidth=1;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(q.x,q.y);x.stroke()}}
+    }
+    x.globalAlpha=1;raf=requestAnimationFrame(tick);
+  }
+  addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=e.clientX-r.left;mouse.y=e.clientY-r.top});
+  addEventListener('resize',size);size();tick();
+})();
+</script>
+</body>
+</html>
